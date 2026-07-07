@@ -1,0 +1,94 @@
+$bg-dark: #0f1117;
+$bg-darker: #1a1d2e;
+$white: #fff;
+$border: rgba(255,255,255,.1);
+$text-muted: rgba(255,255,255,.6);
+$vip: #c9a432;
+$sweet: #e63946;
+
+.ticket-pricing {
+  background: $bg-dark;
+  min-height: 100vh;
+  padding: 60px 0;
+  color: $white;
+
+  &__container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  &__title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 40px;
+  }
+
+  &__section {
+    margin-bottom: 48px;
+  }
+
+  &__section-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  &__table-wrapper {
+    overflow-x: auto;
+    border: 1px solid $border;
+    border-radius: 10px;
+  }
+
+  &__table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+    table-layout: fixed; // 🔥 QUAN TRỌNG
+    background: $bg-darker;
+  }
+
+  &__th {
+    padding: 14px;
+    border: 1px solid $border;
+    background: rgba(255,255,255,.04);
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+
+    &--time {
+      width: 220px;
+      text-align: left;
+    }
+
+    &--vip { color: $vip; }
+    &--sweetbox { color: $sweet; }
+  }
+
+  &__td {
+    padding: 14px;
+    border: 1px solid $border;
+    text-align: center;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+
+    &--time {
+      text-align: left;
+      vertical-align: top;
+
+      strong {
+        display: block;
+        margin-bottom: 4px;
+      }
+    }
+
+    &--vip { color: $vip; font-weight: 600; }
+    &--sweetbox { color: $sweet; font-weight: 600; }
+  }
+
+  &__td-sub {
+    font-size: 11px;
+    color: $text-muted;
+  }
+}

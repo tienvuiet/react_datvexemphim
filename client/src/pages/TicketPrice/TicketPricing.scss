@@ -1,0 +1,166 @@
+/* =========================
+   VARIABLES
+========================= */
+$color-bg-dark: #0f1117;
+$color-bg-darker: #1a1d2e;
+$color-white: #ffffff;
+$color-text-primary: rgba(255, 255, 255, 0.9);
+$color-text-secondary: rgba(255, 255, 255, 0.7);
+$color-text-muted: rgba(255, 255, 255, 0.5);
+$color-border: rgba(255, 255, 255, 0.1);
+$color-vip: #c9a432;
+$color-sweetbox: #e63946;
+
+$breakpoint-tablet: 768px;
+
+/* =========================
+   MIXINS
+========================= */
+@mixin mobile {
+  @media (max-width: #{$breakpoint-tablet - 1px}) {
+    @content;
+  }
+}
+
+/* =========================
+   ROOT
+========================= */
+.ticket-pricing {
+  background-color: $color-bg-dark;
+  color: $color-white;
+  min-height: 100vh;
+  padding: 60px 0;
+
+  @include mobile {
+    padding: 40px 0;
+  }
+
+  &__container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 24px;
+
+    @include mobile {
+      padding: 0 16px;
+    }
+  }
+
+  &__title {
+    font-size: 32px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  /* =========================
+     SECTION
+  ========================= */
+  &__section {
+    margin-bottom: 56px;
+  }
+
+  &__section-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+
+  /* =========================
+     TABLE
+  ========================= */
+  &__table-wrapper {
+    overflow-x: auto;
+    border: 1px solid $color-border;
+    border-radius: 10px;
+  }
+
+  &__table {
+    width: 100%;
+    min-width: 980px;
+    border-collapse: collapse;
+    background-color: $color-bg-darker;
+    table-layout: fixed; // 🔥 QUAN TRỌNG: khóa layout
+  }
+
+  /* ================= HEADER ================= */
+  &__th {
+    padding: 14px 12px;
+    border: 1px solid $color-border;
+    background: rgba(255, 255, 255, 0.06);
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    vertical-align: middle;
+
+    &--time {
+      width: 220px; // 🔥 cố định cột thời gian
+      text-align: left;
+    }
+
+    &--vip {
+      color: $color-vip;
+    }
+
+    &--sweetbox {
+      color: $color-sweetbox;
+    }
+
+    &-sub {
+      display: block;
+      margin-top: 4px;
+      font-size: 11px;
+      font-weight: 400;
+      color: $color-text-muted;
+    }
+  }
+
+  /* ================= BODY ================= */
+  &__td {
+    padding: 14px 12px;
+    border: 1px solid $color-border;
+    font-size: 14px;
+    text-align: center;
+    color: $color-text-primary;
+    vertical-align: middle;
+    font-variant-numeric: tabular-nums; // 🔥 số thẳng cột
+
+    &--time {
+      text-align: left;
+      vertical-align: top;
+
+      strong {
+        display: block;
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+    }
+
+    &--vip {
+      color: $color-vip;
+      font-weight: 600;
+    }
+
+    &--sweetbox {
+      color: $color-sweetbox;
+      font-weight: 600;
+    }
+
+    &-sub {
+      display: block;
+      font-size: 11px;
+      color: $color-text-muted;
+      line-height: 1.4;
+    }
+  }
+
+  /* =========================
+     NOTE
+  ========================= */
+  &__note {
+    font-size: 13px;
+    color: $color-text-secondary;
+    font-style: italic;
+    margin-top: 10px;
+  }
+}
